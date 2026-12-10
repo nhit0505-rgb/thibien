@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn thi giữa kỳ ① Biên dịch nâng cao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEEEA;--paper:#FBFBF8;--ink:#1F2B3D;--muted:#5B6573;--rule:#C7CCC4;--field:#FFFFFF;--shu:#C23A2B;--pine:#2E6A4E;--ochre:#9A6716;--shu-soft:rgba(194,58,43,.10);--pine-soft:rgba(46,106,78,.12);
+ --ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color-scheme:light;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161C;--paper:#1A2029;--ink:#E4E7EA;--muted:#9CA5B0;--rule:#333C48;--field:#10151B;--shu:#E5654F;--pine:#62B48D;--ochre:#D7A24B;--shu-soft:rgba(229,101,79,.14);--pine-soft:rgba(98,180,141,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161C;--paper:#1A2029;--ink:#E4E7EA;--muted:#9CA5B0;--rule:#333C48;--field:#10151B;--shu:#E5654F;--pine:#62B48D;--ochre:#D7A24B;--shu-soft:rgba(229,101,79,.14);--pine-soft:rgba(98,180,141,.16);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
+[lang=ja]{font-family:var(--jp)}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+.ti{font:800 30px/1.2 var(--jp);margin:0}.ti small{display:block;font:700 13px var(--ui);color:var(--shu);letter-spacing:.06em;margin-bottom:4px}
+.prog{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px}
+.track{height:6px;background:var(--rule)}.track i{display:block;height:100%;width:0;background:var(--pine);transition:width .3s}
+.lk{all:unset;cursor:pointer;text-decoration:underline;font-size:12px;color:var(--muted)}
+.tabs{display:flex;border:1.5px solid var(--ink);margin-bottom:16px}
+.tabs button{flex:1;border:0;border-right:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px var(--ui);padding:10px 4px;cursor:pointer}
+.tabs button:last-child{border-right:0}.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+button:focus-visible,.si:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.lead{margin:0 0 12px;background:var(--paper);border:1px solid var(--rule);padding:12px 16px;font-size:15px}
+.card{background:var(--paper);border:1px solid var(--rule);padding:16px 20px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:6px 0}.card ol,.card ul{margin:6px 0;padding-left:22px}.card li{margin:4px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.b{font:600 15px var(--ui);padding:9px 16px;border-radius:2px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.b.p{background:var(--ink);color:var(--paper)}.b.q{border-color:var(--rule);color:var(--muted)}.b.big{font-size:16px;padding:12px 20px}.b:disabled{opacity:.4}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:5px 8px}
+.tld{margin-top:16px}.tld summary{cursor:pointer;color:var(--pine);font-weight:600}
+.tlist{margin-top:8px;border-top:1px solid var(--rule)}
+.trow{display:grid;grid-template-columns:62px 1fr 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px;align-items:baseline}
+.trow.ok .tn{color:var(--pine)}.tn{font-size:12px;color:var(--muted)}.tq[lang=ja],.ta2[lang=ja]{font:700 17px var(--jp)}
+.steps{display:flex;gap:6px;margin-bottom:12px;font-size:13px;color:var(--muted)}.steps span{flex:1;border-top:3px solid var(--rule);padding-top:4px}.steps .done{border-color:var(--pine)}.steps .cur{border-color:var(--shu);color:var(--ink);font-weight:600}
+.peek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pk{background:var(--paper);border:1px solid var(--rule);padding:10px 12px}
+.pq,.pa{margin:0;font-size:15px;font-weight:600}.pq[lang=ja],.pa[lang=ja]{font:700 20px/1.3 var(--jp)}.pa{color:var(--pine);margin-top:4px}.pr{margin:2px 0 0;font:12px var(--jp);color:var(--muted)}
+.minfo{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}.tm{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.col{display:flex;flex-direction:column;gap:8px}
+.tile{font:500 15px/1.35 var(--ui);text-align:left;padding:10px 12px;min-height:50px;background:var(--field);color:var(--ink);border:1.5px solid var(--rule);cursor:pointer;transition:opacity .25s}
+.tile[lang=ja]{font:700 18px var(--jp)}.tile.sel{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}.tile.gone{opacity:.25;border-color:var(--pine);background:var(--pine-soft)}
+.no{border-color:var(--shu)!important;background:var(--shu-soft)!important;animation:sh .35s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.qtop{font-size:13px;color:var(--muted);margin:0 0 6px}
+.qc{background:var(--paper);border:1px solid var(--rule);padding:18px 20px}
+.jw{font:700 30px/1.3 var(--jp);margin:4px 0 12px}.jw:not([lang]){font:600 22px/1.4 var(--ui)}
+.ri{font:20px var(--ui);width:100%;padding:8px 12px;border:0;border-bottom:2px solid var(--ink);background:var(--field);color:var(--ink);outline:none}.ri[lang=ja]{font-family:var(--jp);font-size:22px}
+.ri.ok{border-color:var(--pine);color:var(--pine)}.ri.bad{border-color:var(--shu);color:var(--shu)}
+.fb{margin-top:12px;padding:14px 18px;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--ochre)}.fb.ok{border-left-color:var(--pine)}.fb.bad{border-left-color:var(--shu)}
+.fv{margin:0;font-weight:700}.fb.ok .fv{color:var(--pine)}.fb.bad .fv{color:var(--shu)}.fl{margin:4px 0 0}.jj{font:700 19px var(--jp);margin-right:8px}.nt{font-size:14px;color:var(--ochre);margin:6px 0 0}
+.score{font:700 50px/1 var(--jp);margin:10px 0}.score small{font-size:16px;color:var(--muted);font-weight:500;font-family:var(--ui)}
+.miss{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--rule)}.miss li{padding:8px 0;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.miss li.x .jj{color:var(--shu)}
+.lv{display:inline-flex;gap:3px;margin-left:auto}.lv i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--pine)}.lv i.on{background:var(--pine)}
+.sh3{font-size:16px;margin:16px 0 8px}.slist{display:grid;gap:6px}
+.si{all:unset;cursor:pointer;display:grid;grid-template-columns:78px 1fr;gap:10px;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--rule);padding:10px 12px}
+.si.ok{border-left-color:var(--pine)}.si.bad{border-left-color:var(--shu)}.sn{font-size:12px;color:var(--muted)}.st{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.st[lang=ja]{font-size:15px}
+.shead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sn2{font-size:13px;color:var(--muted)}
+.src{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--ink);padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.85}.src[lang=ja]{font-size:18px}
+.mtabs{display:flex;gap:6px;margin-bottom:10px}.mtabs button{flex:1;font:600 14px var(--ui);padding:8px;border:1.5px solid var(--rule);background:var(--paper);color:var(--muted);cursor:pointer}.mtabs button.on{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 -3px 0 var(--shu)}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.built{min-height:52px;background:var(--field);border:1.5px dashed var(--rule);padding:10px 12px;line-height:1.8;margin-bottom:10px}.built[lang=ja]{font-size:18px}.bt{color:var(--pine)}
+.pool{display:flex;flex-wrap:wrap;gap:8px}.chip{font:500 15px/1.4 var(--ui);text-align:left;padding:8px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--rule);cursor:pointer}.chip[lang=ja]{font:500 17px/1.5 var(--jp)}
+.fade{background:var(--paper);border:1px solid var(--rule);padding:14px 16px;line-height:2;font-size:16px}.fade[lang=ja]{font-size:19px;line-height:2.1}
+.hid{background:var(--ink);color:transparent;border-radius:2px;cursor:pointer}.hid.peekd{background:var(--shu-soft);color:var(--shu)}
+.tip2{font-size:14px;color:var(--ochre);margin:12px 0 0}
+.tx{width:100%;font:17px/1.7 var(--ui);padding:10px 12px;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);resize:vertical}.tx[lang=ja]{font-family:var(--jp);font-size:18px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kw{font-size:13px;padding:2px 9px;border:1.5px solid var(--rule)}.kw[lang=ja]{font:600 15px var(--jp)}.kw.ok{color:var(--pine);border-color:var(--pine);background:var(--pine-soft)}.kw.bad{color:var(--shu);border-color:var(--shu);background:var(--shu-soft)}
+.cfb{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.7;margin:10px 0 0;padding:10px 14px;background:var(--bg);border-left:3px solid var(--ochre)}.cfb:empty{display:none}
+.ref{background:var(--paper);border:1px dashed var(--rule);padding:10px 14px;margin-top:10px}.rl{margin:0;font-size:12px;color:var(--muted)}.rv{margin:4px 0 0}.rv[lang=ja]{font-size:17px;line-height:1.8}
+.refd{margin-top:10px;font-size:14px}.refd summary{cursor:pointer;color:var(--pine);font-weight:600}
+table.q4{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.q4 td,table.q4 th{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}table.q4 th{background:var(--bg)}
+@media (max-width:560px){.peek{grid-template-columns:1fr 1fr}.ti{font-size:24px}.jw{font-size:26px}.trow{grid-template-columns:50px 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <p class="ti"><small>BIÊN DỊCH NÂNG CAO · 第5・6・7・9・10・11課</small>Ôn thi giữa kỳ ①</p>
+ <div class="prog"><span>Thuật ngữ</span><div class="track"><i id="bT"></i></div><span id="pT"></span><span>Dịch câu</span><div class="track"><i id="bS"></i></div><span id="pS"></span></div>
+ <button class="lk" id="reset">Đặt lại tiến độ</button>
+</header>
+<div class="tabs" role="tablist">
+ <button role="tab" data-t="plan" aria-selected="true">Lộ trình</button>
+ <button role="tab" data-t="terms" aria-selected="false">問題1・2</button>
+ <button role="tab" data-t="sents" aria-selected="false">問題3</button>
+ <button role="tab" data-t="q4" aria-selected="false">問題4</button>
+</div>
+<section id="v-plan">
+ <div class="card"><h3>Học theo điểm số</h3>
+  <p>問題4 chiếm 50 điểm nhưng không học thuộc được, chỉ cần nắm quy trình. Phần học thuộc là 問題1–2 (20 điểm, 120 từ) và 問題3 (30 điểm, 28 câu). Thứ tự hiệu quả nhất:</p>
+  <ol>
+   <li><b>Thuật ngữ trước</b> (問題1・2): mỗi lượt 6 từ, khoảng 2 phút. 120 từ ≈ 20 lượt; chia 3–4 buổi. Thuật ngữ cũng chính là từ khóa của 問題3 và 問題4, nên học trước giúp phần sau nhanh hơn.</li>
+   <li><b>Câu dịch</b> (問題3): mỗi câu đi qua 3 bước <i>Ghép cụm → Che dần → Tự dịch</i>. Học theo bài, 4 câu một buổi, mỗi lần ôn lại câu của buổi trước.</li>
+   <li><b>Thi thử</b>: 20 thuật ngữ ngẫu nhiên, và tự dịch lại những câu đã “qua” sau 1–2 ngày. Câu nào quên thì quay lại bước Che dần.</li>
+   <li><b>問題4</b>: đọc kỹ bảng lỗi thường gặp một lần, làm lại ví dụ trên lớp theo đúng 6 bước.</li>
+  </ol>
+  <p>Cách nhớ nhanh nhất là <b>tự nhớ lại</b> (gõ đáp án, che chữ) chứ không phải đọc đi đọc lại. Ngủ đủ giữa các buổi cũng giúp nhớ lâu hơn.</p>
+  <div class="acts"><button class="b p" data-go="terms">Bắt đầu với thuật ngữ</button><button class="b" data-go="sents">Đến câu dịch</button></div>
+ </div>
+ <div class="card"><h3>Lưu ý về đáp án</h3>
+  <p>Đáp án bài 5, 6 lấy theo bảng thuật ngữ và bản dịch của chính bạn (đã sửa theo JETRO). Bài 7, 9, 10, 11 lấy theo các phiếu học tập, phiếu bài tập và đáp án bạn gửi. Chỗ nào giáo trình dùng từ khác thì theo giáo trình.</p>
+ </div>
+</section>
+<section id="v-terms" hidden>
+ <div class="fil"><select id="fb" aria-label="Bài"><option value="all">Cả 6 bài</option></select>
+  <select id="fd" aria-label="Chiều"><option value="all">Cả hai chiều</option><option value="jv">問題1 Nhật → Việt</option><option value="vj">問題2 Việt → Nhật</option></select></div>
+ <div id="tbox"></div>
+</section>
+<section id="v-sents" hidden><div id="sbox"></div></section>
+<section id="v-q4" hidden>
+ <div class="card"><h3>Quy trình 6 bước</h3>
+  <p>原文 → 試訳 (bản AI) → <b>問題点</b> (4 lỗi, đánh số ①–④) → <b>解決</b> (cách xử lý, cùng số ①–④) → <b>訳例</b> (bản dịch đề xuất) → <b>訳注</b> (ghi chú người dịch).</p>
+  <p>Mỗi lỗi viết thành một dòng: <i>① [loại lỗi]: AI dịch “…”, nhưng bản gốc là “…”.</i> Cách xử lý ghi đúng số đó: <i>① Sửa thành “…” vì…</i>. Ghi chú (訳注) dành cho thuật ngữ và lựa chọn dịch cần giải thích.</p>
+ </div>
+ <div class="card"><h3>Các loại lỗi AI hay mắc (dò lần lượt)</h3>
+  <table class="q4"><tr><th>Loại lỗi</th><th>Dấu hiệu</th><th>Ví dụ thường gặp</th></tr>
+   <tr><td>Dịch thừa (加訳)</td><td>Bản dịch có thông tin bản gốc không có</td><td>請負業者が施工する → “nhà thầu <u>trúng thầu trên địa bàn</u> thực hiện”</td></tr>
+   <tr><td>Dịch thiếu (訳抜け)</td><td>Bỏ mất một cụm, một điều kiện, chữ 等, ngày tháng, số</td><td>Bỏ “trúng thầu”, “trên địa bàn”; bỏ 等 trong 著作権等</td></tr>
+   <tr><td>Sai thuật ngữ</td><td>Từ đúng nghĩa thường nhưng sai thuật ngữ pháp lý</td><td>許可書の取消し → “hủy” (đúng: thu hồi); 異動 ≠ 移動; 原状 ≠ 現状</td></tr>
+   <tr><td>Sai nghĩa/hiểu sai</td><td>Dịch sai từ hoặc sai đối tượng</td><td>療養 → “ly hôn” (đúng: điều trị bệnh); もの → “trường hợp” thay vì “đơn vị”</td></tr>
+   <tr><td>Sai quan hệ logic</td><td>Đảo chủ ngữ, sai điều kiện, phủ định, “chỉ”, “trừ”</td><td>この限りでない; 〜に限り; 賃貸 ↔ 賃借 (cho thuê/thuê)</td></tr>
+   <tr><td>Sai số/điều khoản</td><td>Sai số, đơn vị, thứ tự Điều–khoản–điểm</td><td>第47条の8 = Điều 47-8; 第1項 = khoản 1</td></tr>
+   <tr><td>Sai văn phong</td><td>Văn nói trong văn bản luật, không thống nhất cách gọi</td><td>Bên A/Bên B, “Hợp đồng này” phải thống nhất; Việt→Nhật dùng である体, 〜ものとする</td></tr>
+  </table>
+  <p style="margin-top:10px">Mẹo đi thi: đọc bản gốc trước, gạch chân các thuật ngữ và con số, rồi so từng cái với bản AI. Thường mỗi bản có 4 lỗi thuộc 3–4 loại khác nhau, nên dò đủ các dòng của bảng trên.</p>
+ </div>
+</section>
+</main>
+<script>
+/* [bài, chiều, đề, đáp án (; = cách khác), cách đọc của từ tiếng Nhật, ghi chú] */
+const T_RAW=[
+[5,'jv','著作者人格権','quyền nhân thân của tác giả;quyền nhân thân','ちょさくしゃじんかくけん',''],
+[5,'jv','私的使用','sử dụng cá nhân','してきしよう',''],
+[5,'jv','公衆送信','truyền đạt đến công chúng','こうしゅうそうしん',''],
+[5,'jv','出所の明示','ghi rõ nguồn;ghi rõ xuất xứ','しゅっしょのめいじ',''],
+[5,'jv','補償金','tiền bản quyền;tiền bù đắp','ほしょうきん','Hai file dịch của bạn dùng hai cách; chọn một cách và dùng thống nhất.'],
+[5,'jv','公表された著作物','tác phẩm đã công bố;tác phẩm đã được công bố','こうひょうされたちょさくぶつ',''],
+[5,'jv','許諾','sự cho phép;cho phép','きょだく',''],
+[5,'jv','翻案','phóng tác;chuyển thể','ほんあん',''],
+[5,'jv','権利制限','hạn chế quyền;giới hạn quyền','けんりせいげん',''],
+[5,'jv','技術的保護手段','biện pháp bảo vệ kỹ thuật;biện pháp kỹ thuật bảo vệ','ぎじゅつてきほごしゅだん',''],
+[6,'jv','企業内人事異動','di chuyển trong nội bộ doanh nghiệp','きぎょうないじんじいどう','Theo NĐ 11/2016.'],
+[6,'jv','商業拠点','hiện diện thương mại','しょうぎょうきょてん',''],
+[6,'jv','公安機関','cơ quan công an','こうあんきかん',''],
+[6,'jv','健康診断証明書','giấy chứng nhận sức khỏe;giấy khám sức khỏe','けんこうしんだんしょうめいしょ',''],
+[6,'jv','司法履歴書','phiếu lý lịch tư pháp','しほうりれきしょ',''],
+[6,'jv','管理者','nhà quản lý','かんりしゃ',''],
+[6,'jv','技術的な労働者','lao động kỹ thuật','ぎじゅつてきなろうどうしゃ','JETRO dùng 技術者; đề cương dùng 技術的な労働者.'],
+[6,'jv','職人','nghệ nhân','しょくにん','Đầy đủ: nghệ nhân ngành nghề truyền thống (伝統職業の職人).'],
+[6,'jv','確認書','giấy xác nhận;văn bản xác nhận','かくにんしょ',''],
+[6,'jv','公証付きの謄本','bản sao có chứng thực;bản sao công chứng','こうしょうつきのとうほん',''],
+[5,'vj','chủ sở hữu quyền tác giả','著作権者','ちょさくけんしゃ',''],
+[5,'vj','quyền liên quan','著作隣接権','ちょさくりんせつけん',''],
+[5,'vj','tác phẩm phái sinh','二次的著作物','にじてきちょさくぶつ',''],
+[5,'vj','quyền dịch','翻訳権','ほんやくけん',''],
+[5,'vj','trích dẫn','引用','いんよう',''],
+[5,'vj','tác phẩm','著作物','ちょさくぶつ',''],
+[5,'vj','tác giả','著作者','ちょさくしゃ',''],
+[5,'vj','sao chép','複製','ふくせい',''],
+[5,'vj','thành quả văn hóa','文化的所産','ぶんかてきしょさん',''],
+[5,'vj','phụ đề','字幕','じまく',''],
+[6,'vj','điều ước quốc tế','国際条約','こくさいじょうやく',''],
+[6,'vj','trách nhiệm hình sự','刑事責任','けいじせきにん',''],
+[6,'vj','giấy phép lao động','労働許可証','ろうどうきょかしょう',''],
+[6,'vj','hồ sơ đề nghị','申請書類','しんせいしょるい',''],
+[6,'vj','nhà thầu','請負業者','うけおいぎょうしゃ',''],
+[6,'vj','chuyên gia','専門家','せんもんか',''],
+[6,'vj','Luật Doanh nghiệp','企業法','きぎょうほう',''],
+[6,'vj','chủ đầu tư','投資家','とうしか','Theo bản dịch JETRO NĐ 11/2016.'],
+[6,'vj','tuyển dụng','採用','さいよう',''],
+[6,'vj','hộ chiếu','パスポート;旅券','パスポート','JETRO dùng パスポート.'],
+[7,'jv','都市の強靭化','nâng cao khả năng chống chịu của đô thị;tăng cường khả năng chống chịu của đô thị','としのきょうじんか',''],
+[7,'jv','再開発組合','tổ hợp tái phát triển đô thị','さいかいはつくみあい','Pháp nhân do chủ đất và người có quyền thuê đất lập ra để tự thực hiện dự án tái phát triển.'],
+[7,'jv','借家権制度','chế độ quyền thuê nhà','しゃっかけんせいど',''],
+[7,'jv','道路占用料','phí sử dụng tạm thời lòng đường, hè phố;phí sử dụng tạm thời lòng đường hè phố','どうろせんようりょう','Không dịch là “phí chiếm dụng” vì dễ hiểu thành lấn chiếm.'],
+[7,'jv','建設コスト高騰','chi phí xây dựng tăng vọt;chi phí xây dựng tăng cao;giá xây dựng tăng vọt','けんせつコストこうとう',''],
+[7,'jv','低密度な市街地','khu đô thị mật độ thấp','ていみつどなしがいち',''],
+[7,'jv','交通空白地','vùng trống giao thông công cộng;vùng thiếu giao thông công cộng','こうつうくうはくち',''],
+[7,'jv','モビリティハブ','điểm trung chuyển đa phương thức;trung tâm trung chuyển','モビリティハブ',''],
+[7,'jv','都市OS','hệ điều hành đô thị;hệ điều hành đô thị (city os)','としオーエス',''],
+[7,'jv','ウォーカブルなまちづくり','xây dựng đô thị thân thiện với người đi bộ;xây dựng thành phố thân thiện với người đi bộ','ウォーカブルなまちづくり',''],
+[9,'jv','脱炭素','khử carbon;trung hòa carbon;giảm phát thải carbon','だつたんそ',''],
+[9,'jv','官民連携','hợp tác công – tư;hợp tác công tư;liên kết công tư','かんみんれんけい',''],
+[9,'jv','国連安保理決議','nghị quyết của hội đồng bảo an liên hợp quốc;nghị quyết hội đồng bảo an liên hợp quốc','こくれんあんぽりけつぎ',''],
+[9,'jv','非難','lên án;chỉ trích','ひなん',''],
+[9,'jv','複合的危機','khủng hoảng đa chiều;khủng hoảng phức hợp','ふくごうてききき',''],
+[9,'jv','共創','cùng kiến tạo;đồng sáng tạo','きょうそう',''],
+[9,'jv','法の支配','pháp quyền;nhà nước pháp quyền','ほうのしはい',''],
+[9,'jv','自由で開かれた国際秩序','trật tự quốc tế tự do và rộng mở;trật tự quốc tế tự do và cởi mở','じゆうでひらかれたこくさいちつじょ',''],
+[9,'jv','核軍縮・不拡散','giải trừ và không phổ biến vũ khí hạt nhân;giải trừ quân bị hạt nhân và không phổ biến vũ khí hạt nhân','かくぐんしゅく・ふかくさん',''],
+[9,'jv','歴史の重み','bề dày lịch sử;sức nặng của lịch sử','れきしのおもみ',''],
+[10,'jv','政治的信頼','sự tin cậy chính trị;tin cậy chính trị;lòng tin chính trị','せいじてきしんらい',''],
+[10,'jv','相互理解','hiểu biết lẫn nhau;sự hiểu biết lẫn nhau','そうごりかい',''],
+[10,'jv','海洋国家','quốc gia biển;quốc gia hàng hải','かいようこっか',''],
+[10,'jv','ルールに基づく秩序','trật tự dựa trên luật lệ;trật tự dựa trên luật pháp','ルールにもとづくちつじょ',''],
+[10,'jv','国有企業の再編','tái cơ cấu doanh nghiệp nhà nước','こくゆうきぎょうのさいへん',''],
+[10,'jv','社会保障協定','hiệp định bảo hiểm xã hội;hiệp định an sinh xã hội','しゃかいほしょうきょうてい',''],
+[10,'jv','輸出解禁','cho phép xuất khẩu;dỡ bỏ cấm xuất khẩu','ゆしゅつかいきん',''],
+[10,'jv','高度人材','nhân lực chất lượng cao;nguồn nhân lực chất lượng cao','こうどじんざい',''],
+[10,'jv','財政の健全性','lành mạnh tài chính;tính lành mạnh của tài chính','ざいせいのけんぜんせい',''],
+[10,'jv','廃棄物のエネルギー化','biến rác thải thành năng lượng;chuyển rác thải thành năng lượng','はいきぶつのエネルギーか',''],
+[7,'vj','đô thị thông minh','スマートシティ','スマートシティ',''],
+[7,'vj','đổi mới sáng tạo','イノベーション','イノベーション',''],
+[7,'vj','quy hoạch đô thị','都市計画','としけいかく',''],
+[7,'vj','hỗ trợ tài chính','財政的支援;財政支援','ざいせいてきしえん',''],
+[7,'vj','kinh tế tuần hoàn','サーキュラーエコノミー;循環経済','サーキュラーエコノミー',''],
+[7,'vj','đa dạng sinh học','生物多様性','せいぶつたようせい',''],
+[7,'vj','chuyển đổi xanh','GX;グリーントランスフォーメーション;グリーン・トランスフォーメーション','ジーエックス',''],
+[7,'vj','tổ chức quản lý khu vực','エリアマネジメント団体','エリアマネジメントだんたい',''],
+[7,'vj','nền tảng liên kết dữ liệu','データ連携基盤','データれんけいきばん',''],
+[7,'vj','hoạch định chính sách dựa trên bằng chứng','EBPM;証拠に基づく政策立案','イービーピーエム',''],
+[9,'vj','hội nghị cấp cao','首脳会議;首脳会合','しゅのうかいぎ',''],
+[9,'vj','tuyên bố chung','共同声明','きょうどうせいめい',''],
+[9,'vj','kế hoạch thực hiện','実施計画','じっしけいかく',''],
+[9,'vj','biến đổi khí hậu','気候変動','きこうへんどう',''],
+[9,'vj','trí tuệ nhân tạo','人工知能;AI','じんこうちのう',''],
+[9,'vj','tăng cường kết nối','連結性強化;連結性の強化','れんけつせいきょうか',''],
+[9,'vj','hỗ trợ doanh nghiệp vừa và nhỏ','中小企業支援;中小企業の支援','ちゅうしょうきぎょうしえん','Chữ 支援 ở đây không chỉ là hỗ trợ về tiền.'],
+[9,'vj','doanh nghiệp khởi nghiệp','スタートアップ','スタートアップ',''],
+[9,'vj','tên lửa đạn đạo xuyên lục địa','大陸間弾道ミサイル;ICBM','たいりくかんだんどうミサイル',''],
+[9,'vj','thịnh vượng','繁栄','はんえい',''],
+[10,'vj','quan hệ đối tác chiến lược','戦略的パートナーシップ','せんりゃくてきパートナーシップ',''],
+[10,'vj','hợp tác thực chất','実質的な協力','じっしつてきなきょうりょく',''],
+[10,'vj','phát triển toàn diện','包括的な発展','ほうかつてきなはってん',''],
+[10,'vj','quốc phòng - an ninh','防衛・安全保障;防衛安全保障','ぼうえい・あんぜんほしょう',''],
+[10,'vj','viện trợ phát triển chính thức','政府開発援助;ODA','せいふかいはつえんじょ','Hỗ trợ về mặt tiền, khác 中小企業支援.'],
+[10,'vj','công nghiệp hóa, hiện đại hóa','工業化・近代化;工業化近代化','こうぎょうか・きんだいか',''],
+[10,'vj','hạ tầng chất lượng cao','質の高いインフラ','しつのたかいインフラ',''],
+[10,'vj','phòng chống thiên tai','防災','ぼうさい',''],
+[10,'vj','tăng trưởng các-bon thấp','低炭素成長','ていたんそせいちょう',''],
+[10,'vj','giao lưu nhân dân','人的交流','じんてきこうりゅう',''],
+[11,'jv','議長国','nước chủ tịch;nước chủ trì hội nghị;nước chủ nhà','ぎちょうこく',''],
+[11,'jv','自由闊達な意見交換','trao đổi ý kiến cởi mở, thẳng thắn;trao đổi ý kiến cởi mở;trao đổi ý kiến thẳng thắn','じゆうかったつないけんこうかん',''],
+[11,'jv','供給サイドの改革','cải cách phía cung','きょうきゅうサイドのかいかく',''],
+[11,'jv','債務措置に係る共通枠組','khung khổ chung về xử lý nợ;khung chung về xử lý nợ','さいむそちにかかるきょうつうわくぐみ',''],
+[11,'jv','人間の安全保障','an ninh con người','にんげんのあんぜんほしょう',''],
+[11,'jv','ネット・ゼロ目標','mục tiêu phát thải ròng bằng 0;mục tiêu phát thải ròng bằng không','ネット・ゼロもくひょう',''],
+[11,'jv','化石燃料のフェーズアウト','loại bỏ dần nhiên liệu hóa thạch;loại bỏ nhiên liệu hóa thạch','かせきねんりょうのフェーズアウト',''],
+[11,'jv','経済安全保障','an ninh kinh tế','けいざいあんぜんほしょう',''],
+[11,'jv','重要鉱物','khoáng sản thiết yếu;khoáng sản quan trọng','じゅうようこうぶつ',''],
+[11,'jv','持続可能な森林経営','quản lý rừng bền vững','じぞくかのうなしんりんけいえい',''],
+[11,'vj','ngân hàng trung ương','中央銀行','ちゅうおうぎんこう',''],
+[11,'vj','chính sách tài khóa','財政政策','ざいせいせいさく',''],
+[11,'vj','thuế quốc tế','国際課税','こくさいかぜい',''],
+[11,'vj','khủng hoảng nhân đạo','人道危機','じんどうきき',''],
+[11,'vj','tài chính khí hậu','気候資金','きこうしきん',''],
+[11,'vj','ô nhiễm nhựa','プラスチック汚染','プラスチックおせん',''],
+[11,'vj','nhà máy nhiệt điện than','石炭火力発電所','せきたんかりょくはつでんしょ',''],
+[11,'vj','an ninh năng lượng','エネルギー安全保障','エネルギーあんぜんほしょう',''],
+[11,'vj','năng lượng tái tạo','再生可能エネルギー','さいせいかのうエネルギー',''],
+[11,'vj','chuỗi cung ứng','サプライチェーン','サプライチェーン','']
+];
+const TERMS=(()=>{const c={jv:0,vj:0};return T_RAW.map((t,i)=>({id:i,bai:t[0],dir:t[1],q:t[2],a:t[3],r:t[4],note:t[5]})).filter(t=>t.bai>=5).map(t=>({...t,no:++c[t.dir]}));})();
+/* chunks: [cụm gốc, cụm dịch]; kw: nhóm từ khóa của bản dịch */
+const S_RAW=[
+{bai:5,dir:'jv',no:9,src:"著作権法では，一定の「例外的」な場合に著作権等を制限して，著作権者等に許諾を得ることなく利用できることを定めています（第30条〜第47条の8）。",
+ full:'Luật Bản quyền quy định rằng trong một số trường hợp “ngoại lệ” nhất định, quyền tài sản và các quyền liên quan bị hạn chế, và có thể sử dụng tác phẩm mà không cần sự cho phép của chủ sở hữu quyền (Điều 30 đến Điều 47-8).',
+ kw:[['ngoại lệ'],['hạn chế'],['chủ sở hữu quyền'],['cho phép','xin phép'],['điều 30'],['47-8','47 8']],
+ tip:'第47条の8 = “Điều 47-8” (điều chèn thêm), không phải “khoản 8 Điều 47”.'},
+{bai:5,dir:'jv',no:10,src:"これは，著作物等を利用するときは，いかなる場合であっても，著作物等を利用しようとするたびごとに，著作権者等の許諾を受け，必要であれば使用料を支払わなければならないとすると，文化的所産である著作物等の公正で円滑な利用が妨げられ，かえって文化の発展に寄与することを目的とする著作権制度の趣旨に反することにもなりかねないためです。",
+ full:'Lý do là, nếu quy định rằng trong bất kỳ trường hợp nào, mỗi lần muốn sử dụng tác phẩm đều phải được chủ sở hữu quyền cho phép và trả phí sử dụng khi cần thiết, thì việc sử dụng công bằng và thuận lợi các tác phẩm, vốn là sản phẩm văn hóa, sẽ bị cản trở. Điều đó ngược lại có thể đi trái với tinh thần của chế độ quyền tác giả, vốn nhằm mục đích đóng góp vào sự phát triển văn hóa.',
+ kw:[['bất kỳ trường hợp','bất cứ trường hợp'],['mỗi lần','mỗi khi'],['cho phép'],['phí sử dụng'],['cản trở'],['ngược lại','trái lại'],['tinh thần','tôn chỉ'],['phát triển văn hóa']],
+ tip:'Khung: これは…ためです = “Lý do là…”. 〜とすると = “nếu quy định rằng”. 〜ことにもなりかねない = “có thể dẫn đến”.'},
+{bai:5,dir:'jv',no:11,src:"しかし，著作権者等の利益を不当に害さないように，また，著作物等の通常の利用が妨げられることのないよう，その条件は厳密に定められています。",
+ full:'Tuy nhiên, để không gây thiệt hại một cách không chính đáng đến lợi ích của chủ sở hữu quyền, cũng như không cản trở việc khai thác thông thường của tác phẩm, các điều kiện này được quy định rất chặt chẽ.',
+ kw:[['tuy nhiên'],['lợi ích'],['không chính đáng','bất hợp lý'],['thông thường'],['điều kiện'],['chặt chẽ','nghiêm ngặt']],
+ tip:'〜ないように／〜ことのないよう = “để không”.'},
+{bai:5,dir:'jv',no:12,src:"公正な慣行に合致すること，引用の目的上正当な範囲内で行われることを条件とし，自分の著作物に他人の著作物を引用して利用することができる。同様の目的であれば，翻訳もできる。",
+ full:'Với điều kiện phù hợp với thông lệ công bằng và được thực hiện trong phạm vi chính đáng theo mục đích trích dẫn, được phép trích dẫn tác phẩm của người khác vào tác phẩm của mình. Với cùng mục đích thì cũng được phép dịch.',
+ kw:[['điều kiện'],['thông lệ'],['phạm vi chính đáng'],['trích dẫn'],['người khác'],['dịch']],
+ tip:'〜を条件とし = “với điều kiện”; 同様の目的であれば = “nếu cùng mục đích”.'},
+{bai:6,dir:'vj',no:9,src:"Tình nguyện viên là người lao động nước ngoài làm việc tại Việt Nam theo hình thức tự nguyện và không hưởng lương để thực hiện điều ước quốc tế mà nước Việt Nam là thành viên.",
+ full:'ボランティアとは、ベトナムが加盟している国際条約を履行するために、自発的かつ無報酬でベトナムにおいて就労する外国人労働者をいう。',
+ kw:[['ボランティア'],['国際条約'],['履行'],['自発的'],['無報酬','無給'],['外国人労働者'],['とは']],
+ tip:'Định nghĩa “A là B” trong luật → AとはBをいう.'},
+{bai:6,dir:'vj',no:10,src:"Lao động kỹ thuật là người được đào tạo chuyên ngành kỹ thuật hoặc chuyên ngành khác ít nhất 01 năm và làm việc ít nhất 03 năm trong chuyên ngành được đào tạo.",
+ full:'技術的な労働者とは、技術の専門分野又はその他の専門分野において少なくとも１年間訓練を受け、かつ、訓練を受けた専門分野において少なくとも３年間就労した者をいう。',
+ kw:[['技術的な労働者','技術者'],['専門分野'],['少なくとも'],['１年','1年'],['３年','3年'],['訓練','研修'],['とは']],
+ tip:'Đề cương dùng 技術的な労働者; JETRO dùng 技術者. Thi thì nên theo đề cương.'},
+{bai:6,dir:'vj',no:11,src:"Trước khi tuyển người lao động nước ngoài, nhà thầu có trách nhiệm kê khai số lượng, trình độ, năng lực chuyên môn, kinh nghiệm của người lao động nước ngoài cần huy động để thực hiện gói thầu tại Việt Nam.",
+ full:'外国人労働者を募集する前に、請負業者は、ベトナムにおける請負業務を実施するために動員する必要のある外国人労働者の人数、水準、専門的能力及び経験を申告する責任を負う。',
+ kw:[['請負業者'],['募集','採用'],['動員'],['人数'],['専門的能力','専門能力'],['経験'],['申告','報告'],['請負業務']],
+ tip:'“trình độ” → 水準 (không phải 学歴). JETRO dùng 報告 cho “kê khai”.'},
+{bai:6,dir:'vj',no:12,src:"Trường hợp người lao động nước ngoài đã cư trú tại Việt Nam thì chỉ cần phiếu lý lịch tư pháp do Việt Nam cấp (không quá 06 tháng, kể từ ngày cấp đến ngày nộp hồ sơ).",
+ full:'外国人労働者が既にベトナムに居住している場合は、ベトナムが発行した司法履歴書（発行日から申請書類の提出日まで６か月以内のもの）のみで足りる。',
+ kw:[['既に','すでに'],['居住'],['司法履歴書'],['発行'],['６か月','6か月','６ヶ月','6ヶ月'],['申請書類'],['のみ','だけ']],
+ tip:'“chỉ cần” → 〜のみで足りる.'},
+{bai:7,dir:'jv',no:1,src:"イノベーション推進拠点として有名な米マサチューセッツ州ケンブリッジのケンドール・スクエアの成功は、アカデミックな研究拠点と、民間の研究拠点が密に配置され、これらの拠点に出入りする多様な人々による偶然の出会いや、リアルなつながりを促進する空間設計が成功要因の一つとされている。",
+ full:'Kendall Square ở thành phố Cambridge, bang Massachusetts (Mỹ) nổi tiếng là một trung tâm thúc đẩy đổi mới sáng tạo. Một trong những yếu tố làm nên thành công của nơi này được cho là thiết kế không gian bố trí san sát các cơ sở nghiên cứu học thuật và cơ sở nghiên cứu tư nhân, qua đó thúc đẩy những cuộc gặp gỡ tình cờ và sự kết nối trực tiếp giữa nhiều kiểu người ra vào các cơ sở này.',
+ kw:[['kendall square'],['trung tâm thúc đẩy'],['được cho là'],['yếu tố'],['thiết kế không gian'],['nghiên cứu học thuật'],['tư nhân'],['gặp gỡ tình cờ','tình cờ']],
+ tip:'Chủ đề (成功は) và chủ ngữ thật (空間設計が) khác nhau; đuôi とされている = “được cho là”. Nên tách phần giới thiệu Kendall Square thành câu riêng.'},
+{bai:7,dir:'jv',no:2,src:"そこで、国際競争力に資するイベントや、地域住民の交流の活性化、子供の遊び場の提供などの公共性の高いイベントを推進するための施策として、エリアマネジメント団体が歩行者の利便性増進を図る空間を定めた道路（通称：ほこみち）等を活用して行う際の道路占用料については、地方公共団体等の行う事業と同様に全額減免とすることも一案である。",
+ full:'Vì vậy, để thúc đẩy các sự kiện góp phần nâng cao năng lực cạnh tranh quốc tế cũng như các sự kiện mang tính công cộng cao như tăng cường giao lưu giữa cư dân địa phương hay tạo sân chơi cho trẻ em, có thể tính đến phương án miễn toàn bộ phí sử dụng tạm thời lòng đường, hè phố cho các tổ chức quản lý khu vực khi họ tổ chức sự kiện trên các tuyến đường ưu tiên tiện ích cho người đi bộ (thường gọi là Hokomichi), tương tự như đối với các dự án do chính quyền địa phương thực hiện.',
+ kw:[['năng lực cạnh tranh'],['sự kiện'],['giao lưu'],['sân chơi'],['tổ chức quản lý khu vực'],['phí sử dụng tạm thời','phí sử dụng'],['miễn toàn bộ','miễn hoàn toàn'],['có thể tính đến','có thể cân nhắc','đáng cân nhắc']],
+ tip:'一案である = “có thể tính đến phương án…” (nhẹ), không dịch “một ý tưởng” hay “nên”. 道路占用料 không dịch “phí chiếm dụng” vì gợi nghĩa lấn chiếm. 「行う」 thiếu tân ngữ: hiểu là “tổ chức sự kiện”.'},
+{bai:7,dir:'jv',no:3,src:"デジタルを活用した先進的技術を活用し、マネジメントを高度化することにより、都市の抱える諸課題の解決を行う持続可能な都市や地域のことを指すスマートシティを推進するためには、個々の自治体が都市OSを導入した上で、都市OSが都市・分野間で連携していることが必要不可欠である。",
+ full:'Đô thị thông minh là đô thị hoặc khu vực phát triển bền vững, ứng dụng công nghệ tiên tiến trên nền tảng số để nâng cao năng lực quản lý, qua đó giải quyết các vấn đề mà đô thị đang đối mặt. Để thúc đẩy đô thị thông minh, điều không thể thiếu là từng địa phương phải triển khai hệ điều hành đô thị (City OS), đồng thời các hệ điều hành này phải được kết nối liên thông giữa các đô thị và giữa các lĩnh vực.',
+ kw:[['đô thị thông minh'],['công nghệ tiên tiến'],['hệ điều hành đô thị'],['triển khai','đưa vào áp dụng'],['không thể thiếu'],['liên thông','kết nối'],['giữa các đô thị'],['giữa các lĩnh vực']],
+ tip:'必要不可欠 = “điều không thể thiếu” (mạnh hơn “cần thiết”). 導入 = “triển khai, đưa vào áp dụng”, không dịch “giới thiệu”. Định nghĩa dài nên tách thành câu riêng đứng trước.'},
+{bai:9,dir:'jv',no:4,src:"日本とＡＳＥＡＮの関係の核心は、何と言ってもお互いの信頼です。",
+ full:'Cốt lõi của quan hệ Nhật Bản – ASEAN, trên hết, chính là sự tin cậy lẫn nhau.',
+ kw:[['cốt lõi'],['quan hệ'],['trên hết','nói gì thì nói'],['tin cậy','lòng tin'],['lẫn nhau']],
+ tip:'何と言っても = “trên hết, nói cho cùng”. Văn phong diễn văn: ですます, dịch trang trọng.'},
+{bai:9,dir:'jv',no:5,src:"私は、こうした確信をもって、明日の会議に臨みたいと思います。",
+ full:'Với niềm tin đó, tôi sẽ bước vào hội nghị ngày mai.',
+ kw:[['niềm tin','sự tin chắc','tin tưởng'],['hội nghị'],['ngày mai'],['bước vào','tham dự','đón nhận']],
+ tip:'〜に臨む = “tham dự, bước vào (một sự kiện quan trọng)”; 〜をもって = “với”.'},
+{bai:9,dir:'jv',no:6,src:"御案内のとおり、昨晩、北朝鮮は弾道ミサイルを発射いたしました。そして今日の朝も、このＩＣＢＭ（大陸間弾道ミサイル）級の弾道ミサイルを発射いたしました。こうした行為、これは明白な国連安保理決議違反であり、地域の平和と安定を脅かすものであり、強く非難いたします。",
+ full:'Như Quý vị đã biết, tối qua Triều Tiên đã phóng tên lửa đạn đạo, và sáng nay lại tiếp tục phóng một tên lửa đạn đạo tầm ICBM (tên lửa đạn đạo xuyên lục địa). Những hành động này rõ ràng vi phạm các nghị quyết của Hội đồng Bảo an Liên Hợp Quốc và đe dọa hòa bình, ổn định của khu vực. Tôi cực lực lên án những hành động đó.',
+ kw:[['như quý vị đã biết','như đã biết'],['triều tiên'],['tên lửa đạn đạo'],['icbm'],['nghị quyết'],['hội đồng bảo an'],['đe dọa'],['lên án']],
+ tip:'Vị ngữ song song: 〜違反であり、〜脅かすものであり、強く非難いたします. 御案内のとおり = “như Quý vị đã biết”. 非難 ở đây dịch “lên án”.'},
+{bai:9,dir:'jv',no:7,src:"日本とＡＳＥＡＮの官民で連携し、持続可能で繁栄した未来を共創するために、今日御列席の皆様方、日本・ＡＳＥＡＮ双方の皆様方に、引き続き御尽力を頂けますよう、心からお願い申し上げまして、御挨拶といたします。",
+ full:'Để khu vực công và tư nhân Nhật Bản – ASEAN cùng chung tay kiến tạo một tương lai bền vững và thịnh vượng, tôi trân trọng đề nghị Quý vị có mặt hôm nay, cũng như toàn thể Quý vị phía Nhật Bản và ASEAN, tiếp tục dành nhiều tâm huyết đóng góp. Tôi xin kết thúc bài phát biểu tại đây.',
+ kw:[['công tư','công – tư','công và tư'],['kiến tạo'],['bền vững'],['thịnh vượng'],['tiếp tục'],['đóng góp','nỗ lực','tâm huyết'],['trân trọng','chân thành'],['kết thúc']],
+ tip:'Câu mục đích 〜ために đứng đầu; 〜よう + お願い申し上げる = “đề nghị/mong Quý vị…”; 御挨拶といたします dùng để kết thúc bài phát biểu.'},
+{bai:10,dir:'vj',no:8,src:"Hai nhà lãnh đạo hoan nghênh tiến triển vững chắc của Cơ chế tín chỉ chung về hợp tác tăng trưởng các-bon thấp.",
+ full:'両首脳は、低炭素成長に向けた協力のための二国間クレジット制度（JCM）が着実に進展していることを歓迎した。',
+ kw:[['両首脳'],['低炭素成長'],['二国間クレジット制度','JCM'],['着実'],['進展'],['歓迎']],
+ tip:'“Hai nhà lãnh đạo” → 両首脳は; “hoan nghênh” → 歓迎した; Cơ chế tín chỉ chung → 二国間クレジット制度 (JCM).'},
+{bai:10,dir:'vj',no:9,src:"Hai nhà lãnh đạo bày tỏ ý định nghiên cứu khả năng bắt đầu đàm phán hiệp định bảo hiểm xã hội song phương nhằm tạo thuận lợi cho quan hệ kinh tế.",
+ full:'両首脳は、経済関係の円滑化に向け、二国間社会保障協定の締結に向けた交渉を開始する可能性について検討する意図を表明した。',
+ kw:[['両首脳'],['経済関係'],['円滑'],['社会保障協定'],['交渉'],['可能性'],['検討'],['意図']],
+ tip:'“hiệp định bảo hiểm xã hội” → 社会保障協定; “nghiên cứu khả năng” → 可能性について検討する; “bày tỏ ý định” → 意図を表明した.'},
+{bai:10,dir:'vj',no:10,src:"Hai nhà lãnh đạo ghi nhận tầm quan trọng và khẳng định tiếp tục hợp tác trong các lĩnh vực bảo vệ môi trường, phòng chống thiên tai, ứng phó với biến đổi khí hậu để tăng trưởng bền vững.",
+ full:'両首脳は、持続可能な成長に向けた環境保護、防災及び気候変動対策の重要性を認識し、これらの分野における協力を継続することを確認した。',
+ kw:[['両首脳'],['持続可能'],['環境保護'],['防災'],['気候変動対策'],['重要性'],['認識'],['協力'],['継続'],['確認']],
+ tip:'“ghi nhận tầm quan trọng” → 重要性を認識し; “khẳng định” → 〜ことを確認した (đặt cuối câu); “để tăng trưởng bền vững” → 持続可能な成長に向けた.'},
+{bai:10,dir:'vj',no:11,src:"Nhận thức rằng Nhật Bản và Việt Nam là các quốc gia biển được hưởng những lợi ích vô giá từ đại dương, hai nhà lãnh đạo chia sẻ quyết tâm phối hợp nhằm bảo đảm hòa bình, ổn định và thịnh vượng tại khu vực thông qua việc duy trì và củng cố một trật tự trên biển tự do và rộng mở dựa trên luật lệ.",
+ full:'両首脳は、日本とベトナムが海洋からかけがえのない恩恵を受けている海洋国家であるとの認識の下、ルールに基づく自由で開かれた海洋秩序を維持・強化することを通じ、地域の平和、安定及び繁栄を確保するために協力する決意を共有した。',
+ kw:[['両首脳'],['海洋国家'],['かけがえのない'],['認識'],['ルールに基づく'],['海洋秩序'],['維持'],['強化'],['平和'],['決意を共有']],
+ tip:'“Nhận thức rằng…” đưa lên đầu thành 〜との認識の下; vị ngữ chính 決意を共有した đặt cuối câu; “thông qua” → 〜を通じ.'},
+{bai:11,dir:'jv',no:1,src:"供給サイドの改革の重要性を強調する。",
+ full:'Chúng tôi nhấn mạnh tầm quan trọng của cải cách phía cung.',
+ kw:[['chúng tôi'],['nhấn mạnh'],['tầm quan trọng'],['cải cách phía cung']],
+ tip:'Chủ ngữ ẩn: 我々 → “chúng tôi”. 供給サイド = “phía cung”.'},
+{bai:11,dir:'jv',no:2,src:"深刻化する人道危機に対処するため、今年、総額210億ドル以上を提供することにコミットする。",
+ full:'Để ứng phó với các cuộc khủng hoảng nhân đạo ngày càng trầm trọng, chúng tôi cam kết cung cấp tổng cộng hơn 21 tỷ USD trong năm nay.',
+ kw:[['ứng phó','đối phó'],['khủng hoảng nhân đạo'],['trầm trọng'],['cam kết'],['cung cấp'],['tổng cộng'],['21 tỷ']],
+ tip:'210億ドル = 21 tỷ USD (1 億 = 100 triệu). 〜にコミットする = “cam kết”. Mệnh đề mục đích 〜ため đưa lên đầu câu.'},
+{bai:11,dir:'jv',no:3,src:"2015－2030年の仙台防災枠組に沿って、防災に関する国際協力を推進する。",
+ full:'Chúng tôi sẽ đẩy mạnh hợp tác quốc tế về phòng chống thiên tai phù hợp với Khung Sendai về giảm nhẹ rủi ro thiên tai giai đoạn 2015–2030.',
+ kw:[['đẩy mạnh','thúc đẩy'],['hợp tác quốc tế'],['phòng chống thiên tai','phòng chống thảm họa'],['khung sendai','khung hành động sendai'],['giảm nhẹ rủi ro thiên tai'],['2015']],
+ tip:'〜に沿って = “phù hợp với, theo”. Tên văn kiện: Khung Sendai về giảm nhẹ rủi ro thiên tai.'},
+{bai:11,dir:'jv',no:4,src:"持続可能な森林経営と木材利用を促進することにコミットする。",
+ full:'Chúng tôi cam kết thúc đẩy quản lý rừng bền vững và sử dụng gỗ.',
+ kw:[['cam kết'],['thúc đẩy'],['quản lý rừng bền vững'],['sử dụng gỗ']],
+ tip:'森林経営 = “quản lý rừng” (không dịch “kinh doanh rừng”).'},
+{bai:11,dir:'jv',no:5,src:"再生可能エネルギーの世界的な導入拡大及びコスト引下げに貢献する。",
+ full:'Chúng tôi sẽ góp phần mở rộng việc triển khai năng lượng tái tạo trên toàn cầu và giảm chi phí năng lượng tái tạo.',
+ kw:[['góp phần'],['mở rộng'],['triển khai'],['năng lượng tái tạo'],['toàn cầu'],['giảm chi phí','hạ chi phí']],
+ tip:'導入 = “triển khai, đưa vào sử dụng”. 〜に貢献する = “góp phần…”.'},
+{bai:11,dir:'jv',no:6,src:"インフレ率は引き続き高く、中央銀行は物価の安定を達成することに引き続き強くコミットしている。財政について中期的な持続可能性を確保しつつ、財政政策は、引き続き、適切な場合には、脆弱なグループに対して一時的かつ的を絞った支援を提供し、グリーン及びデジタル・トランスフォーメーションに必要な投資を促進すべき。",
+ full:'Lạm phát vẫn ở mức cao và các ngân hàng trung ương tiếp tục cam kết mạnh mẽ đạt được mục tiêu ổn định giá cả. Trong khi bảo đảm tính bền vững tài khóa trong trung hạn, chính sách tài khóa cần tiếp tục hỗ trợ tạm thời và có trọng tâm cho các nhóm dễ bị tổn thương khi phù hợp, đồng thời thúc đẩy đầu tư cần thiết cho chuyển đổi xanh và chuyển đổi số.',
+ kw:[['lạm phát'],['ngân hàng trung ương'],['cam kết'],['ổn định giá cả'],['bền vững tài khóa','tính bền vững'],['trung hạn'],['chính sách tài khóa'],['cần'],['nhóm dễ bị tổn thương','nhóm yếu thế'],['tạm thời'],['có trọng tâm','có mục tiêu'],['chuyển đổi xanh'],['chuyển đổi số']],
+ tip:'Tách 2 câu. 〜すべき ở cuối = “cần (phải)”. 〜つつ = “trong khi”. 的を絞った = “có trọng tâm”. 脆弱なグループ = “nhóm dễ bị tổn thương”.'},
+{bai:11,dir:'jv',no:7,src:"フランス、インド、日本の共同議長の下、スリランカのための債権国会合が立ち上げられたことを歓迎し、中所得国の債務問題に対処するための将来の成功モデルとして、迅速な解決を期待する。",
+ full:'Chúng tôi hoan nghênh việc thành lập nhóm các nước chủ nợ của Sri Lanka dưới sự đồng chủ trì của Pháp, Ấn Độ và Nhật Bản, đồng thời mong vấn đề này sớm được giải quyết để trở thành hình mẫu thành công cho việc xử lý vấn đề nợ của các nước thu nhập trung bình trong tương lai.',
+ kw:[['hoan nghênh'],['thành lập'],['các nước chủ nợ','nhóm chủ nợ'],['sri lanka'],['đồng chủ trì'],['pháp'],['ấn độ'],['sớm','nhanh chóng'],['giải quyết'],['hình mẫu','mô hình'],['thu nhập trung bình']],
+ tip:'Chủ ngữ ẩn 我々. 立ち上げられた = “được thành lập”. 共同議長の下 = “dưới sự đồng chủ trì của…”. 期待する = “mong”.'},
+{bai:11,dir:'jv',no:8,src:"2030年の国が決定する貢献（NDC）目標又は温室効果ガス（GHG）低排出発展のための長期戦略（LTS）が1.5℃の道筋及び遅くとも2050年までのネット・ゼロ目標に整合していない全ての締約国、特に主要経済国に対し、可及的速やかに、かつ第28回締約国会議（COP28）より十分に先立って2030年NDC目標を再検討及び強化し、LTSを公表又は更新し、遅くとも2050年までのネット・ゼロ目標にコミットするよう求める。",
+ full:'Chúng tôi kêu gọi tất cả các bên tham gia, đặc biệt là các nền kinh tế lớn, nếu mục tiêu Đóng góp do quốc gia tự quyết định (NDC) đến năm 2030 hoặc Chiến lược phát triển phát thải khí nhà kính (GHG) thấp dài hạn (LTS) chưa phù hợp với lộ trình 1,5°C và mục tiêu phát thải ròng bằng 0 chậm nhất vào năm 2050, thì cần rà soát và nâng cao mục tiêu NDC 2030 càng sớm càng tốt và trước COP28 một khoảng thời gian đủ dài, đồng thời công bố hoặc cập nhật LTS và cam kết đạt phát thải ròng bằng 0 chậm nhất vào năm 2050.',
+ kw:[['kêu gọi'],['các bên'],['các nền kinh tế lớn','nền kinh tế chủ chốt'],['ndc'],['lts'],['1,5','1.5'],['phát thải ròng bằng 0','phát thải ròng bằng không'],['chậm nhất'],['rà soát','xem xét lại'],['nâng cao','tăng cường'],['càng sớm càng tốt'],['cop28'],['công bố'],['cập nhật'],['cam kết']],
+ tip:'Câu rất dài: tách ý (1) đối tượng bị kêu gọi + định ngữ “chưa phù hợp”, (2) thời hạn, (3) ba việc cần làm. 〜よう求める = “kêu gọi…”. 遅くとも = “chậm nhất”. 可及的速やかに = “càng sớm càng tốt”.'},
+{bai:11,dir:'jv',no:9,src:"遅くとも2050年までにエネルギー・システムにおけるネット・ゼロを達成するために、排出削減対策が講じられていない化石燃料のフェーズアウトを加速させるという我々のコミットメントを強調し、他国に対して我々と共に同様の行動を取ることを呼びかける。",
+ full:'Chúng tôi nhấn mạnh cam kết đẩy nhanh việc loại bỏ dần nhiên liệu hóa thạch chưa áp dụng biện pháp giảm phát thải nhằm đạt phát thải ròng bằng 0 trong hệ thống năng lượng chậm nhất vào năm 2050, đồng thời kêu gọi các nước khác cùng chúng tôi có hành động tương tự.',
+ kw:[['nhấn mạnh'],['cam kết'],['đẩy nhanh'],['loại bỏ dần'],['nhiên liệu hóa thạch'],['giảm phát thải'],['phát thải ròng bằng 0','phát thải ròng bằng không'],['hệ thống năng lượng'],['2050'],['kêu gọi'],['hành động tương tự']],
+ tip:'Định ngữ [排出削減対策が講じられていない] bổ nghĩa cho 化石燃料 → “chưa áp dụng biện pháp giảm phát thải”. 呼びかける = “kêu gọi”.'},
+{bai:11,dir:'jv',no:10,src:"重要鉱物に関して、市場の混乱等の緊急事態に対する備えと強靱性を強化し、そのような混乱に共同で対処する方法を検討することにコミットする。WTOルールや堅固な環境・社会・ガバナンス（ESG）基準に基づいた、持続可能で強靱なサプライチェーンを確立する必要性を改めて表明する。",
+ full:'Về khoáng sản thiết yếu, chúng tôi cam kết tăng cường khả năng sẵn sàng và chống chịu trước các tình huống khẩn cấp như sự gián đoạn thị trường, đồng thời nghiên cứu cách thức cùng nhau ứng phó với những gián đoạn đó. Chúng tôi một lần nữa khẳng định sự cần thiết phải xây dựng chuỗi cung ứng bền vững và có khả năng chống chịu, dựa trên các quy tắc của WTO và các tiêu chuẩn vững chắc về môi trường, xã hội và quản trị (ESG).',
+ kw:[['khoáng sản thiết yếu'],['cam kết'],['tăng cường'],['sẵn sàng'],['chống chịu'],['khẩn cấp'],['gián đoạn thị trường','gián đoạn'],['ứng phó'],['một lần nữa'],['chuỗi cung ứng'],['wto'],['esg']],
+ tip:'重要鉱物に関して = “Về khoáng sản thiết yếu”. 強靱性 = “khả năng chống chịu”. 改めて表明する = “một lần nữa khẳng định”. 堅固なESG基準 = “tiêu chuẩn ESG vững chắc”.'}
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const store={get(k,d){try{const v=localStorage.getItem('gk1:'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('gk1:'+k,JSON.stringify(v));}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const SENTS=(()=>{const c={jv:0,vj:0};return S_RAW.map((s,i)=>({id:i,...s})).filter(s=>s.bai>=5).map(s=>({...s,no:++c[s.dir]}));})();
+const BAI={11:'第11課 G7サミット',5:'第5課 Quyền tác giả',6:'第6課 Lao động nước ngoài',7:'第7課 Chức năng đô thị',9:'第9課 Diễn văn Thủ tướng',10:'第10課 Quan hệ Việt–Nhật'};
+let sample=null;if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{sample=s;}).catch(()=>{});}
+
+/* ---------- chấm ---------- */
+const vnNorm=s=>(s||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
+const vnStrip=s=>vnNorm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const kana=s=>(s||'').normalize('NFKC').replace(/[\s、。，．,.・「」（）()〜～]/g,'').replace(/[\u30A1-\u30F6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/ー/g,'ー');
+function judgeTerm(t,ans){
+  if(!ans.trim())return {ok:false};
+  const alts=t.a.split(';');
+  if(t.dir==='vj'){
+    const a=kana(ans);const c=[...alts,t.r].map(kana);
+    if(c.includes(a))return {ok:true,exact:true};
+    if(c.some(x=>x.length>=2&&a.includes(x)&&a.length<=x.length+3))return {ok:true,exact:true};
+    return {ok:false};
+  }
+  const A=new Set(vnNorm(ans).split(/[\s-]+/)),As=new Set(vnStrip(ans).split(/[\s-]+/));
+  let best=0,bestS=0;
+  alts.forEach(v=>{const w=vnNorm(v).split(/[\s-]+/).filter(Boolean);if(!w.length)return;
+    best=Math.max(best,w.filter(x=>A.has(x)).length/w.length);
+    bestS=Math.max(bestS,w.map(vnStrip).filter(x=>As.has(x)).length/w.length);});
+  if(best===1)return {ok:true,exact:true};
+  if(bestS===1)return {ok:true,noTone:true};
+  return {ok:false,close:Math.max(best,bestS)>=0.5};
+}
+function kwCheck(s,ans){
+  if(s.dir==='jv'){const a=' '+vnNorm(ans)+' ',b=' '+vnStrip(ans)+' ';
+    return s.kw.map(g=>({g,hit:g.some(k=>a.includes(' '+vnNorm(k)+' ')||a.includes(vnNorm(k))&&vnNorm(k).includes(' ')||b.includes(' '+vnStrip(k)+' '))}));}
+  const a=kana(ans);return s.kw.map(g=>({g,hit:g.some(k=>a.includes(kana(k)))}));
+}
+
+/* ---------- tiến độ ---------- */
+let tlv=store.get('tlv',{}), srec=store.get('srec',{});
+/* Chuyển tiến độ cũ (đánh số theo bộ 6 bài) sang bộ mới chỉ còn bài 5, 6 */
+if(!store.get('mig56',0)){const mt=o=>o>=40&&o<60?o-40:o>=100&&o<120?o-80:null,ms=o=>o>=8&&o<12?o-8:o>=20&&o<24?o-16:null;const nt={},ns={};for(const k in tlv){const n=mt(+k);if(n!=null)nt[n]=tlv[k];}for(const k in srec){const n=ms(+k);if(n!=null)ns[n]=srec[k];}tlv=nt;srec=ns;store.set('tlv',tlv);store.set('srec',srec);store.set('mig56',1);}
+const tDone=t=>(tlv[t.id]||0)>=2;
+function stats(){
+  const tn=TERMS.filter(tDone).length, sn=SENTS.filter(s=>srec[s.id]&&srec[s.id].pass).length;
+  $('#pT').textContent=`${tn}/${TERMS.length}`;$('#pS').textContent=`${sn}/${SENTS.length}`;
+  $('#bT').style.width=(tn/TERMS.length*100)+'%';$('#bS').style.width=(sn/SENTS.length*100)+'%';
+}
+
+/* ---------- tab ---------- */
+function setTab(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  ['plan','terms','sents','q4'].forEach(x=>$('#v-'+x).hidden=x!==t);
+  if(t==='terms')termHome(); if(t==='sents')sentList(); window.scrollTo({top:0});}
+
+/* ---------- thuật ngữ ---------- */
+let tb=store.get('tb','all'), tdir=store.get('tdir','all');
+if(tb!=='all'&&!BAI[tb])tb='all';
+function termPool(){return TERMS.filter(t=>(tb==='all'||t.bai===+tb)&&(tdir==='all'||t.dir===tdir));}
+function termHome(){
+  const box=$('#tbox');box.innerHTML='';
+  const pool=termPool(),done=pool.filter(tDone).length;
+  const p=el('p','lead');p.textContent=`Bộ đang chọn có ${pool.length} từ, đã thuộc ${done}. Mỗi lượt 6 từ: xem nhanh → ghép cặp → gõ đáp án. Đúng ở cả hai phần chơi trong 2 lượt là thuộc; sai thì từ đó quay lại.`;
+  const a=el('div','acts');
+  const go=el('button','b p big','Học lượt mới');go.onclick=()=>startRound();
+  const ex=el('button','b big','Thi thử 問題1+2 (20 câu)');ex.onclick=()=>startExam();
+  a.append(go,ex);box.append(p,a);
+  const tbl=el('div','tlist');
+  pool.forEach(t=>{const r=el('div','trow'+(tDone(t)?' ok':''));
+    const q=el('span','tq',t.q);if(t.dir==='jv')q.lang='ja';
+    const an=el('span','ta2',t.a.split(';')[0]);if(t.dir==='vj')an.lang='ja';
+    r.append(el('span','tn',`${t.dir==='jv'?'問1':'問2'}-${t.no}`),q,an);tbl.append(r);});
+  const d=el('details','tld');d.append(el('summary',null,'Xem bảng đáp án của bộ này'),tbl);box.append(d);
+}
+let R=null;
+function pickRound(){const pool=termPool();const left=shuffle(pool.filter(t=>!tDone(t))).sort((a,b)=>(tlv[b.id]||0)-(tlv[a.id]||0));
+  let w=left.slice(0,6);if(w.length<6)w=w.concat(shuffle(pool.filter(t=>!w.includes(t))).slice(0,6-w.length));return w;}
+function startRound(){R={w:pickRound(),miss:new Set()};peek();}
+function steps(n){const h=el('div','steps');['Xem nhanh','Ghép cặp','Gõ đáp án'].forEach((t,i)=>h.append(el('span',i<n?'done':i===n?'cur':'',`${i+1}. ${t}`)));return h;}
+function peek(){const box=$('#tbox');box.innerHTML='';box.append(steps(0));const g=el('div','peek');
+  R.w.forEach(t=>{const c=el('div','pk');const q=el('p','pq',t.q);if(t.dir==='jv')q.lang='ja';const a=el('p','pa',t.a.split(';')[0]);if(t.dir==='vj')a.lang='ja';c.append(q,a,el('p','pr',t.r));g.append(c);});
+  const a=el('div','acts');const n=el('button','b p','Tôi xem xong');n.onclick=match;a.append(n);box.append(g,a);n.focus();}
+function match(){const box=$('#tbox');box.innerHTML='';box.append(steps(1));
+  const info=el('div','minfo');const tm=el('span','tm','0.0 giây'),er=el('span',null,'Sai: 0');info.append(tm,er);box.append(info);
+  const grid=el('div','match'),L=el('div','col'),Rr=el('div','col');grid.append(L,Rr);box.append(grid);
+  let sel=null,left=R.w.length,errs=0;const t0=performance.now();const timer=setInterval(()=>tm.textContent=((performance.now()-t0)/1000).toFixed(1)+' giây',100);
+  const mk=(t,side)=>{const b=el('button','tile '+side);const txt=side==='q'?t.q:t.a.split(';')[0];b.textContent=txt;if((side==='q'&&t.dir==='jv')||(side==='a'&&t.dir==='vj'))b.lang='ja';b._t=t;b._s=side;
+    b.onclick=()=>{if(b.disabled)return;if(!sel||sel._s===side){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');return;}
+      if(sel._t===t){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('gone');x.disabled=true;});sel=null;if(!--left){clearInterval(timer);const m=el('div','fb '+(errs?'bad':'ok'));m.append(el('p','fv',`Xong trong ${((performance.now()-t0)/1000).toFixed(1)} giây, sai ${errs} lần.`));const a=el('div','acts');const n=el('button','b p','Sang phần gõ đáp án');n.onclick=()=>{R.qi=0;R.qs=shuffle(R.w);typeQ(box,R.qs,()=>roundEnd());};a.append(n);m.append(a);box.append(m);n.focus();}}
+      else{errs++;er.textContent='Sai: '+errs;R.miss.add(sel._t.id);R.miss.add(t.id);const a=sel;[a,b].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no','sel'),380);});sel=null;}};return b;};
+  shuffle(R.w).forEach(t=>L.append(mk(t,'q')));shuffle(R.w).forEach(t=>Rr.append(mk(t,'a')));}
+function typeQ(box,list,done,res){
+  res=res||[];
+  if(R&&box.id==='tbox'&&!R.exam){box.innerHTML='';box.append(steps(2));}else box.innerHTML='';
+  const i=res.length;if(i>=list.length)return done(res);
+  const t=list[i];
+  box.append(el('p','qtop',`${t.dir==='jv'?'問題1 · Nghĩa tiếng Việt':'問題2 · Viết tiếng Nhật'} · ${BAI[t.bai]} · ${i+1}/${list.length}`));
+  const c=el('div','qc');const q=el('p','jw',t.q);if(t.dir==='jv')q.lang='ja';c.append(q);
+  const inp=el('input','ri');inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');inp.lang=t.dir==='jv'?'vi':'ja';inp.placeholder=t.dir==='jv'?'Gõ nghĩa tiếng Việt…':'Gõ tiếng Nhật (kanji hoặc hiragana)…';
+  const a=el('div','acts');const chk=el('button','b p','Kiểm tra'),gv=el('button','b q','Không biết');a.append(chk,gv);c.append(inp,a);box.append(c);
+  let answered=false;
+  const go=skip=>{if(answered)return;if(!skip&&!inp.value.trim()){inp.focus();return;}answered=true;inp.readOnly=true;a.remove();
+    const r=skip?{ok:false}:judgeTerm(t,inp.value);inp.classList.add(r.ok?'ok':'bad');
+    const f=el('div','fb '+(r.ok?'ok':'bad'));f.append(el('p','fv',r.ok?(r.noTone?'Đúng, nhớ gõ dấu.':'Đúng.'):r.close?'Gần đúng, chưa đủ thuật ngữ.':'Đáp án:'));
+    const ans=el('p','fl');const x=el('span','jj',t.dir==='jv'?t.q:t.a.split(';')[0]);x.lang='ja';ans.append(x,` ${t.r} · ${t.dir==='jv'?t.a.split(';').join(' / '):t.q}`);f.append(ans);
+    if(t.dir==='vj'&&t.a.includes(';'))f.append(el('p','nt','Cũng được: '+t.a.split(';').slice(1).join('、')));
+    if(t.note)f.append(el('p','nt',t.note));
+    const b=el('div','acts');const nx=el('button','b p','Câu tiếp');const next=()=>{res.push(r.ok);typeQ(box,list,done,res);};nx.onclick=next;b.append(nx);
+    if(!r.ok&&!skip){const ov=el('button','b q','Mình đúng (sai chính tả/cách khác)');ov.onclick=()=>{r.ok=true;f.className='fb ok';f.querySelector('.fv').textContent='Đã tính là đúng.';ov.remove();};b.append(ov);}
+    if(!r.ok&&R&&!R.exam)R.miss.add(t.id);
+    f.append(b);c.after(f);nx.focus();
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();next();}};};
+  chk.onclick=()=>go(false);gv.onclick=()=>go(true);
+  inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();go(false);}};inp.focus();
+}
+function roundEnd(){const box=$('#tbox');box.innerHTML='';
+  R.w.forEach(t=>{if(R.miss.has(t.id))tlv[t.id]=0;else tlv[t.id]=Math.min(3,(tlv[t.id]||0)+1);});store.set('tlv',tlv);stats();
+  const ok=R.w.filter(t=>!R.miss.has(t.id)).length;
+  const sc=el('p','score');sc.append(String(ok),el('small',null,' / 6 từ đúng cả hai phần'));box.append(sc);
+  const ul=el('ul','miss');R.w.forEach(t=>{const li=el('li'+'');const q=el('span','jj',t.dir==='jv'?t.q:t.a.split(';')[0]);q.lang='ja';const d=el('span','lv');for(let i=0;i<2;i++)d.append(el('i',i<(tlv[t.id]||0)?'on':''));li.append(q,el('span',null,t.dir==='jv'?t.a.split(';')[0]:t.q),d);if(R.miss.has(t.id))li.className='x';ul.append(li);});
+  box.append(ul);const a=el('div','acts');const n=el('button','b p','Lượt tiếp');n.onclick=startRound;const h=el('button','b','Về danh sách');h.onclick=termHome;a.append(n,h);box.append(a);n.focus();}
+function startExam(){const pool=termPool();const jv=shuffle(pool.filter(t=>t.dir==='jv')).slice(0,10),vj=shuffle(pool.filter(t=>t.dir==='vj')).slice(0,10);
+  const list=[...jv,...vj];R={exam:true,miss:new Set()};
+  typeQ($('#tbox'),list,res=>{const box=$('#tbox');box.innerHTML='';const n=res.filter(Boolean).length;
+    const sc=el('p','score');sc.append(String(n),el('small',null,` / ${list.length} câu · ước tính ${(n/list.length*20).toFixed(1)}/20 điểm`));box.append(sc);
+    const ul=el('ul','miss');list.forEach((t,i)=>{if(res[i])return;tlv[t.id]=0;const li=el('li','x');const q=el('span','jj',t.dir==='jv'?t.q:t.a.split(';')[0]);q.lang='ja';li.append(q,el('span',null,t.dir==='jv'?t.a.split(';')[0]:t.q));ul.append(li);});store.set('tlv',tlv);stats();
+    if(ul.children.length){box.append(el('p','lead','Các từ sai đã được đưa lại vào lượt học:'),ul);}
+    const a=el('div','acts');const r=el('button','b p','Thi lại');r.onclick=startExam;const h=el('button','b','Về danh sách');h.onclick=termHome;a.append(r,h);box.append(a);});
+}
+
+/* ---------- dịch câu ---------- */
+function sentList(){const box=$('#sbox');box.innerHTML='';
+  ['jv','vj'].forEach(d=>{box.append(el('h3','sh3',d==='jv'?'① Nhật → Việt':'② Việt → Nhật'));
+    const g=el('div','slist');SENTS.filter(s=>s.dir===d).forEach(s=>{const r=srec[s.id];const b=el('button','si'+(r&&r.pass?' ok':r?' bad':''));
+      const t=el('span','st',s.src);if(d==='jv')t.lang='ja';b.append(el('span','sn',`(${s.no}) ${BAI[s.bai].split(' ')[0]}`),t);b.onclick=()=>openSent(s,'chunk');g.append(b);});box.append(g);});}
+function splitTarget(s){
+  const parts=s.dir==='jv'?s.full.split(/(?<=[,.;:])\s+/):s.full.split(/(?<=[、。])/);
+  const out=[];parts.forEach(p=>{if(!p.trim())return;if(out.length&&(p.trim().length<(s.dir==='jv'?12:5)))out[out.length-1]+=(s.dir==='jv'?' ':'')+p.trim();else out.push(p.trim());});
+  while(out.length<4){let k=0;out.forEach((c,i)=>{if(c.length>out[k].length)k=i;});const c=out[k];if(c.length<16)break;
+    let m;if(s.dir==='jv'){const w=c.split(' ');const h=Math.ceil(w.length/2);m=[w.slice(0,h).join(' '),w.slice(h).join(' ')];}
+    else{const h=Math.ceil(c.length/2);let cut=h;const pos=[...c.matchAll(/[をにがはでとの、]/g)].map(x=>x.index+1).filter(i=>i>3&&i<c.length-3);if(pos.length)cut=pos.reduce((a,b)=>Math.abs(b-h)<Math.abs(a-h)?b:a);m=[c.slice(0,cut),c.slice(cut)];}
+    out.splice(k,1,...m);}
+  return out;
+}
+function openSent(s,mode){
+  const box=$('#sbox');box.innerHTML='';
+  const head=el('div','shead');const bk=el('button','b q','← Danh sách');bk.onclick=sentList;head.append(bk,el('span','sn2',`${s.dir==='jv'?'① Nhật → Việt':'② Việt → Nhật'} (${s.no}) · ${BAI[s.bai]}`));box.append(head);
+  const src=el('p','src',s.src);if(s.dir==='jv')src.lang='ja';box.append(src);
+  const tabs=el('div','mtabs');[['chunk','1. Ghép cụm'],['fade','2. Che dần'],['write','3. Tự dịch & chấm']].forEach(([k,l])=>{const b=el('button',k===mode?'on':'',l);b.onclick=()=>openSent(s,k);tabs.append(b);});box.append(tabs);
+  const area=el('div','marea');box.append(area);
+  const tip=el('p','tip2','Mẹo: '+s.tip);
+  const tl=s.dir==='vj';
+  if(mode==='chunk'){
+    const ch=splitTarget(s);let pos=0,errs=0;
+    area.append(el('p','hint','Chạm các cụm theo đúng thứ tự để ghép lại bản dịch mẫu.'));
+    const out=el('div','built');if(tl)out.lang='ja';const pool=el('div','pool');area.append(out,pool);
+    shuffle(ch.map((c,i)=>({c,i}))).forEach(o=>{const b=el('button','chip',o.c);if(tl)b.lang='ja';b.onclick=()=>{if(o.i===pos){b.remove();const sp=el('span','bt',o.c+(tl?'':' '));out.append(sp);pos++;
+      if(pos===ch.length){const f=el('div','fb '+(errs?'bad':'ok'));f.append(el('p','fv',errs?`Ghép xong, sai ${errs} lần. Làm lại đến khi không sai rồi sang “Che dần”.`:'Ghép đúng không sai lần nào. Sang “Che dần”.'));const a=el('div','acts');const r=el('button','b','Ghép lại');r.onclick=()=>openSent(s,'chunk');const n=el('button','b p','Sang Che dần');n.onclick=()=>openSent(s,'fade');a.append(n,r);f.append(a);area.append(f);}}
+      else{errs++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),380);}};pool.append(b);});
+    area.append(tip);
+  }
+  if(mode==='fade'){
+    const toks=tl?[...s.full]:s.full.split(' ');let level=0;const LV=[0,0.3,0.55,0.8,1];
+    const order=shuffle(toks.map((_,i)=>i).filter(i=>!/^[、。,.()（）“”「」\s]$/.test(toks[i])));
+    const p=el('p','fade');if(tl)p.lang='ja';const info=el('p','hint');
+    const draw=()=>{p.innerHTML='';const hide=new Set(order.slice(0,Math.round(order.length*LV[level])));toks.forEach((t,i)=>{const sp=el('span',hide.has(i)?'hid':'',t);sp.title='Chạm để xem';if(hide.has(i))sp.onclick=()=>sp.classList.toggle('peekd');p.append(sp);if(!tl&&i<toks.length-1)p.append(' ');});
+      info.textContent=`Mức ${level}/4: che ${Math.round(LV[level]*100)}%. Đọc to (hoặc nhẩm) cả câu, kể cả chỗ bị che; chạm vào chỗ che để kiểm tra.`;};
+    draw();area.append(info,p);
+    const a=el('div','acts');const up=el('button','b p','Che thêm');up.onclick=()=>{if(level<4){level++;draw();}if(level===4){up.textContent='Sang Tự dịch';up.onclick=()=>openSent(s,'write');}};
+    const dn=el('button','b','Che ít lại');dn.onclick=()=>{if(level>0){level--;draw();}};a.append(up,dn);area.append(a,tip);
+  }
+  if(mode==='write'){
+    area.append(el('p','hint',`Không nhìn bản mẫu, tự dịch cả câu. Qua khi đủ từ khóa và Claude chấm đúng ý từ 85% trở lên.`));
+    const ta=el('textarea','tx');ta.rows=s.full.length>120?6:4;ta.lang=tl?'ja':'vi';ta.placeholder=tl?'訳文を入力…':'Bản dịch tiếng Việt…';area.append(ta);
+    const a=el('div','acts');const c=el('button','b p','Chấm');const sh=el('button','b q','Xem bản mẫu');a.append(c,sh);area.append(a);
+    const res=el('div');area.append(res);
+    const r0=srec[s.id];if(r0&&r0.ans)ta.value=r0.ans;
+    sh.onclick=()=>{const d=el('div','ref');d.append(el('p','rl','Bản dịch mẫu'));const t=el('p','rv',s.full);if(tl)t.lang='ja';d.append(t,tip);res.prepend(d);sh.remove();};
+    ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();c.click();}});
+    c.onclick=async()=>{const ans=ta.value.trim();if(!ans){ta.focus();return;}c.disabled=true;res.innerHTML='';
+      const k=kwCheck(s,ans),miss=k.filter(x=>!x.hit);
+      const f=el('div','fb wait');f.append(el('p','fv',miss.length?`Thiếu ${miss.length} từ khóa. Đang nhờ Claude chấm ý…`:'Đủ từ khóa. Đang nhờ Claude chấm ý…'));
+      const kw=el('div','kws');k.forEach(x=>{const sp=el('span','kw '+(x.hit?'ok':'bad'),x.g[0]);if(tl)sp.lang='ja';kw.append(sp);});f.append(kw);
+      const out=el('pre','cfb','');f.append(out);res.append(f);
+      const rec={ans,pass:false};const fin=(label)=>{f.className='fb '+(rec.pass?'ok':'bad');f.querySelector('.fv').textContent=label;srec[s.id]=rec;store.set('srec',srec);stats();c.disabled=false;
+        const d=el('details','refd');d.append(el('summary',null,'Bản dịch mẫu'));const t=el('p','rv',s.full);if(tl)t.lang='ja';d.append(t);f.append(d);
+        const b=el('div','acts');const nx=SENTS[SENTS.indexOf(s)+1];if(nx){const n=el('button','b p','Câu tiếp');n.onclick=()=>openSent(nx,'chunk');b.append(n);}
+        if(!rec.pass){const ov=el('button','b q','Tự tính là qua');ov.onclick=()=>{rec.pass=true;srec[s.id]=rec;store.set('srec',srec);stats();f.className='fb ok';f.querySelector('.fv').textContent='Đã tự tính là qua.';ov.remove();};b.append(ov);}f.append(b);};
+      if(!sample){fin((miss.length?`Thiếu từ khóa: ${miss.map(x=>x.g[0]).join(', ')}. `:'Đủ từ khóa. ')+'Trang chưa được phép hỏi Claude, hãy tự so với bản mẫu.');return;}
+      const prompt=`Bạn là giảng viên môn Biên dịch nâng cao (Nhật–Việt, văn bản pháp lý và doanh nghiệp), chấm bài luyện thi giữa kỳ.
+Chiều dịch: ${tl?'Việt → Nhật':'Nhật → Việt'}
+Câu gốc: ${s.src}
+Bản dịch mẫu (tham khảo, không bắt buộc giống): ${s.full}
+Từ khóa bắt buộc (mỗi nhóm cần một từ hoặc cách nói tương đương chuẩn): ${s.kw.map(g=>g.join(' / ')).join('; ')}
+Máy dò thấy còn thiếu: ${miss.length?miss.map(x=>x.g.join(' / ')).join('; '):'không thiếu'}
+Bản dịch của sinh viên: ${ans}
+
+Chấm mức độ đúng ý (0–100%) so với câu gốc: đủ thông tin, đúng quan hệ logic (điều kiện, ngoại lệ, phủ định, chủ thể), thuật ngữ pháp lý chuẩn (sai thuật ngữ trừ nặng), văn phong văn bản ${tl?'luật/quy chế tiếng Nhật (である体, 〜ものとする, 〜しなければならない…)':'pháp lý tiếng Việt'}. Với từ khóa máy báo thiếu, xét xem có cách nói tương đương chấp nhận được không.
+Trả lời bằng tiếng Việt (trích tiếng Nhật khi cần), văn bản thuần, không markdown, đúng khung:
+ĐIỂM Ý: <số>%
+TỪ KHÓA: ĐỦ hoặc THIẾU
+Nhận xét: (1–2 câu)
+Lỗi: (mỗi lỗi một dòng: «cụm của sinh viên» → «cách sửa»: lý do; ghi "Không có" nếu không có)
+Câu sửa: (bản dịch của sinh viên sau khi sửa tối thiểu)`;
+      try{const o=await sample(prompt,{onText:({text})=>{out.textContent=text;}});const t=((o&&o.text)||out.textContent);
+        const m=t.match(/ĐIỂM Ý:\s*(\d{1,3})/),kwOk=!miss.length||/TỪ KHÓA:\s*ĐỦ/.test(t);
+        if(!m)fin('Không đọc được điểm của Claude, hãy tự so với bản mẫu.');else{rec.score=+m[1];rec.pass=rec.score>=85&&kwOk;fin(rec.pass?`Qua: đúng ý ${rec.score}%, đủ từ khóa.`:`Chưa qua: đúng ý ${rec.score}%${rec.score<85?' (cần từ 85%)':''}${kwOk?'':', còn thiếu từ khóa'}.`);}
+      }catch(err){const co=err&&err.code;fin(co==='not_granted'?'Bạn chưa cho phép trang hỏi Claude. Hãy tự so với bản mẫu.':co==='rate_limited'?'Đang gửi quá nhiều yêu cầu, đợi một lúc rồi chấm lại.':'Không hỏi được Claude lần này.');}
+    };
+    ta.focus();
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  $$('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+  $$('[data-go]').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
+  const fb=$('#fb');Object.entries(BAI).forEach(([k,v])=>{const o=el('option',null,v);o.value=k;fb.append(o);});fb.value=tb;$('#fd').value=tdir;
+  fb.onchange=e=>{tb=e.target.value;store.set('tb',tb);termHome();};$('#fd').onchange=e=>{tdir=e.target.value;store.set('tdir',tdir);termHome();};
+  $('#reset').onclick=()=>{if(confirm('Xoá toàn bộ tiến độ?')){tlv={};srec={};store.set('tlv',tlv);store.set('srec',srec);stats();setTab('plan');}};
+  stats();setTab('plan');
+});
+</script>
+</body></html>
